@@ -1,6 +1,9 @@
 {
   "domain": "planta",
   "name": "Planta",
+  "categories": [
+    "garden_plants"
+  ],
   "codeowners": [
     "@natekspencer"
   ],
