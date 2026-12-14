@@ -26,6 +26,17 @@ def get_plant_name(plant: dict) -> str:
     return names.get("custom") or names.get("localizedName")
 
 
+def get_plant_model(names: dict[str, Any]) -> str | None:
+    """Get the plant model from its scientific name and variety."""
+    scientific, variety = (
+        value.strip() if isinstance(value := names.get(key), str) else ""
+        for key in ("scientific", "variety")
+    )
+    if scientific and variety:
+        return f"{scientific} '{variety}'"
+    return scientific or (f"'{variety}'" if variety else None)
+
+
 def is_task_action(action_type: str) -> bool:
     """Return if the action type is a pruning or custom task action."""
     return action_type.startswith((PRUNING_PREFIX, CUSTOM_TASK_PREFIX))
@@ -122,8 +133,7 @@ class PlantaEntity(CoordinatorEntity[PlantaCoordinator]):
             identifiers={(DOMAIN, plant_id)},
             name=names.get("custom") or names.get("localizedName"),
             manufacturer="Planta",
-            model=names.get("scientific")
-            + (f" '{variety}'" if (variety := names.get("variety")) else ""),
+            model=get_plant_model(names),
             suggested_area=self.plant["site"]["name"],
         )
 
