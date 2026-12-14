@@ -35,9 +35,19 @@ async def async_setup_entry(
 
 IMAGE = ImageEntityDescription(key="image", name=None)
 
+# State attribute -> key in the plant's "names" object
+NAME_ATTRIBUTES = {
+    "common_name": "localizedName",
+    "custom_name": "custom",
+    "scientific_name": "scientific",
+    "variety": "variety",
+}
+
 
 class PlantaImageEntity(PlantaEntity, ImageEntity):
     """Planta image entity."""
+
+    _unrecorded_attributes = frozenset(NAME_ATTRIBUTES)
 
     def __init__(
         self,
@@ -48,6 +58,19 @@ class PlantaImageEntity(PlantaEntity, ImageEntity):
         """Initialize the entity."""
         super().__init__(coordinator, description, plant_id)
         ImageEntity.__init__(self, coordinator.hass)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, str | None]:
+        """Return the extra state attributes."""
+        names = (self.plant or {}).get("names")
+        if not isinstance(names, dict):
+            names = {}
+        return {
+            attribute: value
+            if isinstance(value := names.get(key), str) and value.strip()
+            else None
+            for attribute, key in NAME_ATTRIBUTES.items()
+        }
 
     async def async_added_to_hass(self) -> None:
         self._handle_coordinator_update()
