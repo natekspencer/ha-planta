@@ -47,13 +47,12 @@ async def test_name_attributes(
     plants: list[dict[str, Any]],
     setup_integration: Callable[[], Any],
 ) -> None:
-    """Expose every name Planta provides in the image state."""
+    """Expose the common name, scientific name and variety in the image state."""
     plants[0]["names"]["variety"] = "Thai Constellation"
     await setup_integration()
 
     attributes = image_state(hass, entity_registry).attributes
     assert attributes["common_name"] == "Monstera"
-    assert attributes["custom_name"] == "Plant plant1"
     assert attributes["scientific_name"] == "Monstera deliciosa"
     assert attributes["variety"] == "Thai Constellation"
 
@@ -69,7 +68,7 @@ async def test_missing_names(
     await setup_integration()
 
     attributes = image_state(hass, entity_registry).attributes
-    assert attributes["custom_name"] == "Leafy"
+    assert "custom_name" not in attributes
     for attribute in ("common_name", "scientific_name", "variety"):
         assert attributes[attribute] is None
 
@@ -150,7 +149,6 @@ async def test_names_unrecorded(
     assert state.attributes["common_name"] == "Monstera"
     assert state.state_info["unrecorded_attributes"] >= {
         "common_name",
-        "custom_name",
         "scientific_name",
         "variety",
     }

@@ -38,7 +38,6 @@ IMAGE = ImageEntityDescription(key="image", name=None)
 # State attribute -> key in the plant's "names" object
 NAME_ATTRIBUTES = {
     "common_name": "localizedName",
-    "custom_name": "custom",
     "scientific_name": "scientific",
     "variety": "variety",
 }

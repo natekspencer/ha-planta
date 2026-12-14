@@ -117,7 +117,6 @@ Each plant's image entity exposes the plant's names from Planta as state attribu
 | Attribute         | Description                                    |
 | ----------------- | ---------------------------------------------- |
 | `common_name`     | Localized common name (e.g. Monstera)          |
-| `custom_name`     | Nickname you gave the plant in Planta          |
 | `scientific_name` | Scientific name (e.g. Monstera deliciosa)      |
 | `variety`         | Variety or cultivar (e.g. Thai Constellation)  |
 
