@@ -35,11 +35,19 @@ async def async_setup_entry(
 
 IMAGE = ImageEntityDescription(key="image", name=None)
 
+# State attribute -> key in the plant's "names" object
+NAME_ATTRIBUTES = {
+    "common_name": "localizedName",
+    "custom_name": "custom",
+    "scientific_name": "scientific",
+    "variety": "variety",
+}
+
 
 class PlantaImageEntity(PlantaEntity, ImageEntity):
     """Planta image entity."""
 
-    _unrecorded_attributes = frozenset({"common_name"})
+    _unrecorded_attributes = frozenset(NAME_ATTRIBUTES)
 
     def __init__(
         self,
@@ -55,11 +63,13 @@ class PlantaImageEntity(PlantaEntity, ImageEntity):
     def extra_state_attributes(self) -> dict[str, str | None]:
         """Return the extra state attributes."""
         names = (self.plant or {}).get("names")
-        common_name = names.get("localizedName") if isinstance(names, dict) else None
+        if not isinstance(names, dict):
+            names = {}
         return {
-            "common_name": common_name
-            if isinstance(common_name, str) and common_name.strip()
+            attribute: value
+            if isinstance(value := names.get(key), str) and value.strip()
             else None
+            for attribute, key in NAME_ATTRIBUTES.items()
         }
 
     async def async_added_to_hass(self) -> None:

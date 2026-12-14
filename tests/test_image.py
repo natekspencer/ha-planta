@@ -1,4 +1,4 @@
-"""Tests for common names on Planta image entities."""
+"""Tests for plant names on Planta image entities."""
 
 from __future__ import annotations
 
@@ -39,6 +39,39 @@ async def test_common_name(
 
     state = image_state(hass, entity_registry)
     assert state.attributes["common_name"] == "Monstera deliciosa común"
+
+
+async def test_name_attributes(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    plants: list[dict[str, Any]],
+    setup_integration: Callable[[], Any],
+) -> None:
+    """Expose every name Planta provides in the image state."""
+    plants[0]["names"]["variety"] = "Thai Constellation"
+    await setup_integration()
+
+    attributes = image_state(hass, entity_registry).attributes
+    assert attributes["common_name"] == "Monstera"
+    assert attributes["custom_name"] == "Plant plant1"
+    assert attributes["scientific_name"] == "Monstera deliciosa"
+    assert attributes["variety"] == "Thai Constellation"
+
+
+async def test_missing_names(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    plants: list[dict[str, Any]],
+    setup_integration: Callable[[], Any],
+) -> None:
+    """Missing or malformed names produce null attributes."""
+    plants[0]["names"] = {"custom": "Leafy", "localizedName": "   ", "scientific": ""}
+    await setup_integration()
+
+    attributes = image_state(hass, entity_registry).attributes
+    assert attributes["custom_name"] == "Leafy"
+    for attribute in ("common_name", "scientific_name", "variety"):
+        assert attributes[attribute] is None
 
 
 @pytest.mark.parametrize(
@@ -106,13 +139,18 @@ async def test_common_name_updates(
         assert hass.states.get(entity_id).attributes["common_name"] == expected
 
 
-async def test_common_name_unrecorded(
+async def test_names_unrecorded(
     hass: HomeAssistant,
     entity_registry: er.EntityRegistry,
     setup_integration: Callable[[], Any],
 ) -> None:
-    """Mark the common name as unrecorded while retaining it in live state."""
+    """Mark the names as unrecorded while retaining them in live state."""
     await setup_integration()
     state = image_state(hass, entity_registry)
     assert state.attributes["common_name"] == "Monstera"
-    assert "common_name" in state.state_info["unrecorded_attributes"]
+    assert state.state_info["unrecorded_attributes"] >= {
+        "common_name",
+        "custom_name",
+        "scientific_name",
+        "variety",
+    }

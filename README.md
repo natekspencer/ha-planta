@@ -106,7 +106,16 @@ Pruning sensors are created per technique the plant has scheduled (e.g. **Schedu
 | Today's tasks (to-do list)                                    | Care tasks due today, across all plants | ✅                              |
 | Upcoming tasks (to-do list)                                   | Upcoming care tasks, across all plants  | ✅                              |
 
-Each plant's image entity exposes its localized common name through the `common_name` state attribute. The attribute updates with the plant data, returns `null` when no valid common name is available, and is excluded from Recorder history.
+Each plant's image entity exposes the plant's names from Planta as state attributes:
+
+| Attribute         | Description                                    |
+| ----------------- | ---------------------------------------------- |
+| `common_name`     | Localized common name (e.g. Monstera)          |
+| `custom_name`     | Nickname you gave the plant in Planta          |
+| `scientific_name` | Scientific name (e.g. Monstera deliciosa)      |
+| `variety`         | Variety or cultivar (e.g. Thai Constellation)  |
+
+The attributes update with the plant data, are `null` when a name isn't available, and are excluded from Recorder history.
 
 ## ⚙️ Options
 
