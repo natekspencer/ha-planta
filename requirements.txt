@@ -3,7 +3,6 @@ homeassistant>=2026.8
 
 # Integration
 aiohttp
-stringcase==1.2.0
 
 # Development
 --requirement requirements_test.txt

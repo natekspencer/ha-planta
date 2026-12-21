@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from typing import Any, NamedTuple
 
-from stringcase import snakecase
-
 from homeassistant.core import callback
 from homeassistant.helpers.entity import DeviceInfo, EntityDescription
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -18,6 +16,7 @@ from .const import (
     TASK_LISTS,
 )
 from .coordinator import PlantaCoordinator
+from .util import snakecase
 
 
 def get_plant_name(plant: dict) -> str:

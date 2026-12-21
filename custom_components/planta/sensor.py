@@ -9,8 +9,6 @@ from functools import partial
 import logging
 from typing import Any
 
-from stringcase import snakecase
-
 from homeassistant.components.sensor import (
     SensorDeviceClass,
     SensorEntity,
@@ -26,6 +24,7 @@ import homeassistant.util.dt as dt_util
 from .const import CONF_ENABLE_ALL, CONF_ENABLED_SENSORS
 from .coordinator import PlantaConfigEntry
 from .entity import PlantaEntity, get_plant_action, get_plant_tasks, get_task_key
+from .util import snakecase
 
 _LOGGER = logging.getLogger(__name__)
 
