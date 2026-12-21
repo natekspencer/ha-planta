@@ -15,8 +15,6 @@
   "loggers": [
     "custom_components.planta"
   ],
-  "requirements": [
-    "stringcase==1.2.0"
-  ],
+  "requirements": [],
   "version": "0.0.0"
 }
